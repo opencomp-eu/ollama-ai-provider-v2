@@ -39,7 +39,7 @@
     "@types/node": "26.6.11",
     "@vercel/ai-tsconfig": "./tsconfig",
     "ai": "^7.1.0",
-    "eslint": "^10.15.0",
+    "eslint": "^10.16.0",
     "globals": "^17.15.0",
     "msw": "^2.12.14",
     "prettier": "3.10.1",
