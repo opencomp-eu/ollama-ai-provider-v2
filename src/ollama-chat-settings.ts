@@ -219,7 +219,10 @@ export const ollamaProviderOptions = z.object({
    *
    * Only supported by certain models like DeepSeek R1 and Qwen 3.
    */
-  think: z.boolean().optional(),
+  think: z
+    .union([z.boolean(), z.enum(["low", "medium", "high", "max"])])
+    .optional(),
+  keepAlive: z.union([z.string(), z.number()]).optional(),
   options: z
     .object({
       num_ctx: z.number().optional(),
