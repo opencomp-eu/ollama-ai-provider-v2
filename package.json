@@ -36,7 +36,7 @@
   "devDependencies": {
     "@edge-runtime/vm": "^5.0.0",
     "@eslint/js": "^10.0.1",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "@vercel/ai-tsconfig": "./tsconfig",
     "ai": "^7.1.4",
     "eslint": "^10.16.0",
