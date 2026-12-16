@@ -2,39 +2,36 @@ import {
   LanguageModelV4CallOptions,
   LanguageModelV4ToolResultOutput,
   SharedV4FileData,
-  SharedV4Warning,
   UnsupportedFunctionalityError,
 } from "@ai-sdk/provider";
 import {
   convertInlineFileDataToUint8Array,
   convertUint8ArrayToBase64,
-  isCustomReasoning,
 } from "@ai-sdk/provider-utils";
 
 export function resolveOllamaThinkFlag({
   reasoning,
   ollamaThink,
-  warnings,
 }: {
   reasoning?: LanguageModelV4CallOptions["reasoning"];
-  ollamaThink?: boolean;
-  warnings: SharedV4Warning[];
-}): boolean {
+  ollamaThink?: boolean | "low" | "medium" | "high" | "max";
+}): boolean | "low" | "medium" | "high" | "max" {
   if (ollamaThink !== undefined) {
     return ollamaThink;
   }
 
-  if (isCustomReasoning(reasoning)) {
-    if (reasoning !== "none") {
-      warnings.push({
-        type: "other",
-        message: `Ollama only supports on/off thinking; reasoning effort "${reasoning}" was mapped to think=true`,
-      });
-    }
-    return reasoning !== "none";
+  switch (reasoning) {
+    case undefined:
+    case "provider-default":
+    case "none":
+      return false;
+    case "minimal":
+      return "low";
+    case "xhigh":
+      return "max";
+    default:
+      return reasoning;
   }
-
-  return false;
 }
 
 export function fileDataToBase64String(

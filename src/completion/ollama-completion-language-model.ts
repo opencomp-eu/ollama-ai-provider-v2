@@ -126,7 +126,6 @@ export class OllamaCompletionLanguageModel implements LanguageModelV4 {
         think: resolveOllamaThinkFlag({
           reasoning,
           ollamaThink: this.settings.think,
-          warnings,
         }),
 
         // standardized settings:

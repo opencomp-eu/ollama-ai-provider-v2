@@ -42,7 +42,8 @@ interface RequestBuilderResult {
     max_output_tokens?: number;
     format?: unknown;
     user?: string;
-    think?: boolean;
+    think?: boolean | "low" | "medium" | "high" | "max";
+    keep_alive?: string | number;
     tools?: unknown;
     tool_choice?: unknown;
   };
@@ -201,9 +202,9 @@ export class OllamaRequestBuilder {
       think: resolveOllamaThinkFlag({
         reasoning,
         ollamaThink: ollamaOptions?.think,
-        warnings,
       }),
       options: ollamaOptions?.options ?? undefined,
+      keep_alive: ollamaOptions?.keepAlive,
     };
   }
 }

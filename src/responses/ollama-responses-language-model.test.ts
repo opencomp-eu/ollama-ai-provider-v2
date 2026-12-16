@@ -209,6 +209,20 @@ describe("OllamaResponsesLanguageModel", () => {
         expect(result.warnings).toEqual([]);
       });
 
+      it("should send think levels and keep_alive", async () => {
+        prepareJsonResponse(server);
+
+        await model.doGenerate({
+          prompt: TEST_PROMPT,
+          providerOptions: { ollama: { think: "high", keepAlive: "30m" } },
+        });
+
+        expect(await server.calls[0].requestBodyJson).toMatchObject({
+          think: "high",
+          keep_alive: "30m",
+        });
+      });
+
       it("should map reasoning none to think false", async () => {
         prepareJsonResponse(server);
 
@@ -253,24 +267,18 @@ describe("OllamaResponsesLanguageModel", () => {
         expect(result.warnings).toEqual([]);
       });
 
-      it("should map reasoning high to think true with warning", async () => {
+      it("should map reasoning levels to think levels", async () => {
         prepareJsonResponse(server);
 
         const result = await model.doGenerate({
           prompt: TEST_PROMPT,
-          reasoning: "high",
+          reasoning: "xhigh",
         });
 
         expect(await server.calls[0].requestBodyJson).toMatchObject({
-          think: true,
+          think: "max",
         });
-        expect(result.warnings).toEqual([
-          {
-            type: "other",
-            message:
-              'Ollama only supports on/off thinking; reasoning effort "high" was mapped to think=true',
-          },
-        ]);
+        expect(result.warnings).toEqual([]);
       });
     });
 
