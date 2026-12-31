@@ -5,6 +5,7 @@ import {
 import { OllamaChatPrompt } from "./ollama-chat-prompt";
 import {
   extractOllamaFileData,
+  fileDataToBase64String,
   formatOllamaToolResultOutput,
 } from "./ollama-v4-helpers";
 
@@ -58,11 +59,14 @@ export function convertToOllamaChatMessages({
           .filter((part): part is Extract<typeof part, { type: "file" }> => {
             return part.type === "file" && part.mediaType.startsWith("image/");
           })
-          .map((part) => extractOllamaFileData(part.data));
+          .map((part) => {
+            const data = extractOllamaFileData(part.data);
+            return data instanceof URL ? data : fileDataToBase64String(data);
+          });
 
         messages.push({
           role: "user",
-          content: userText.length > 0 ? userText : [],
+          content: userText,
           images: images.length > 0 ? images : undefined,
         });
 
