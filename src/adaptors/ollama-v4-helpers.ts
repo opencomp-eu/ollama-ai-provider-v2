@@ -6,7 +6,6 @@ import {
   UnsupportedFunctionalityError,
 } from "@ai-sdk/provider";
 import {
-  convertInlineFileDataToUint8Array,
   convertUint8ArrayToBase64,
   isCustomReasoning,
 } from "@ai-sdk/provider-utils";
@@ -53,7 +52,7 @@ export function fileDataToBase64String(
     return data;
   }
 
-  return convertUint8ArrayToBase64(convertInlineFileDataToUint8Array(data));
+  return convertUint8ArrayToBase64(data);
 }
 
 export function fileDataToDataUri(

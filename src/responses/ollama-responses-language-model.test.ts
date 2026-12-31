@@ -209,6 +209,55 @@ describe("OllamaResponsesLanguageModel", () => {
         expect(result.warnings).toEqual([]);
       });
 
+      it("should send image bytes as base64 alongside the user text", async () => {
+        prepareJsonResponse(server);
+
+        await model.doGenerate({
+          prompt: [
+            {
+              role: "user",
+              content: [
+                { type: "text", text: "Describe this image." },
+                {
+                  type: "file",
+                  mediaType: "image/png",
+                  data: { type: "data", data: new Uint8Array([0, 255, 1]) },
+                },
+              ],
+            },
+          ],
+        });
+
+        expect(await server.calls[0].requestBodyJson).toMatchObject({
+          messages: [
+            { role: "user", content: "Describe this image.", images: ["AP8B"] },
+          ],
+        });
+      });
+
+      it("should send empty text for an image-only user message", async () => {
+        prepareJsonResponse(server);
+
+        await model.doGenerate({
+          prompt: [
+            {
+              role: "user",
+              content: [
+                {
+                  type: "file",
+                  mediaType: "image/png",
+                  data: { type: "data", data: "AP8B" },
+                },
+              ],
+            },
+          ],
+        });
+
+        expect(await server.calls[0].requestBodyJson).toMatchObject({
+          messages: [{ role: "user", content: "", images: ["AP8B"] }],
+        });
+      });
+
       it("should map reasoning none to think false", async () => {
         prepareJsonResponse(server);
 
